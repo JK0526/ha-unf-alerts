@@ -1,0 +1,21 @@
+# 看門狗：每天 10:30 若今天沒有成功查詢，推播到 HA App。
+# 請把 notify.mobile_app_你的手機 換成你自己的通知服務。
+alias: 美安預警看門狗
+mode: single
+triggers:
+  - trigger: time
+    at: "10:30:00"
+conditions:
+  - condition: template
+    value_template: >
+      {% set t = states('sensor.unf_alerts_last_success') %}
+      {{ t in ['unknown', 'unavailable']
+         or as_timestamp(t) | timestamp_custom('%Y-%m-%d', true)
+            != now().strftime('%Y-%m-%d') }}
+actions:
+  - action: notify.mobile_app_your_phone
+    data:
+      title: 美安季度歸零預警
+      message: >
+        今天 10:30 仍沒有成功查詢，請檢查登入狀態與整合。
+        上次成功：{{ states('sensor.unf_alerts_last_success') }}

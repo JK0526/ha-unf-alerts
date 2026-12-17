@@ -1,0 +1,28 @@
+# 儀表板範例：貼到儀表板的「手動卡片」。
+type: vertical-stack
+cards:
+  - type: markdown
+    title: 美安歸零預警
+    content: >
+      {% set s = 'sensor.unf_alerts_warnings' %}
+      **預警 {{ states(s) }} 人**
+      （{{ state_attr(s, 'checked_at') }}{{ '，手動查詢' if state_attr(s, 'manual') else '' }}）
+
+      {% for p in state_attr(s, 'people') or [] %}
+      - **{{ p.name }}**　{{ p.due }}　
+        {%- if p.status == 'expired' %}已歸零
+        {%- elif p.status == 'last_day' %}🚨 今天最後一天
+        {%- else %}剩 {{ p.days_left }} 天{% endif %}　{{ p.reasons | join('、') }}
+      {% endfor %}
+
+      登入：{{ '已登入' if is_state('binary_sensor.unf_alerts_login', 'on') else '⚠️ 未登入' }}，
+      已維持 {{ states('sensor.unf_alerts_login_age') }} 天　
+      上次成功：{{ states('sensor.unf_alerts_last_success') }}
+  - type: button
+    name: 立即查詢
+    icon: mdi:magnify
+    tap_action:
+      action: perform-action
+      perform_action: button.press
+      target:
+        entity_id: button.unf_alerts_query_now
