@@ -1,0 +1,256 @@
+{
+  "type": "bubble",
+  "header": {
+    "type": "box",
+    "layout": "horizontal",
+    "backgroundColor": "#D93025",
+    "paddingAll": "md",
+    "contents": [
+      {
+        "type": "text",
+        "text": "美安事業提醒",
+        "wrap": true,
+        "weight": "bold",
+        "color": "#FFFFFF",
+        "flex": 3
+      },
+      {
+        "type": "text",
+        "text": "12/17（四）",
+        "wrap": true,
+        "color": "#FFFFFF",
+        "size": "sm",
+        "align": "end",
+        "flex": 2
+      }
+    ]
+  },
+  "footer": {
+    "type": "box",
+    "layout": "vertical",
+    "spacing": "sm",
+    "contents": [
+      {
+        "type": "text",
+        "text": "目前預警 5 人 · 請以官方後台為準",
+        "wrap": true,
+        "size": "xs",
+        "color": "#666666",
+        "align": "center"
+      },
+      {
+        "type": "button",
+        "style": "primary",
+        "height": "sm",
+        "action": {
+          "type": "uri",
+          "label": "開啟美安後台",
+          "uri": "https://tw.unfranchise.com/"
+        }
+      }
+    ]
+  },
+  "body": {
+    "type": "box",
+    "layout": "vertical",
+    "contents": [
+      {
+        "type": "text",
+        "text": "🚨 今天是最後一天",
+        "wrap": true,
+        "weight": "bold",
+        "color": "#D93025",
+        "margin": "none"
+      },
+      {
+        "type": "box",
+        "layout": "vertical",
+        "spacing": "xs",
+        "margin": "md",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "text",
+                "text": "匿名甲",
+                "wrap": true,
+                "weight": "bold",
+                "size": "sm",
+                "flex": 3
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "尚未完成季度 1000 表格",
+            "wrap": true,
+            "size": "xs",
+            "color": "#666666"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "⏰ 倒數提醒",
+        "wrap": true,
+        "weight": "bold",
+        "color": "#B26A00",
+        "margin": "lg"
+      },
+      {
+        "type": "box",
+        "layout": "vertical",
+        "spacing": "xs",
+        "margin": "md",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "text",
+                "text": "匿名乙",
+                "wrap": true,
+                "weight": "bold",
+                "size": "sm",
+                "flex": 3
+              },
+              {
+                "type": "text",
+                "text": "剩 3 天",
+                "wrap": true,
+                "size": "sm",
+                "align": "end",
+                "color": "#333333",
+                "flex": 2
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "未達個人點數要求",
+            "wrap": true,
+            "size": "xs",
+            "color": "#666666"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "🆕 新增預警",
+        "wrap": true,
+        "weight": "bold",
+        "color": "#1F3A8A",
+        "margin": "lg"
+      },
+      {
+        "type": "box",
+        "layout": "vertical",
+        "spacing": "xs",
+        "margin": "md",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "text",
+                "text": "匿名丙",
+                "wrap": true,
+                "weight": "bold",
+                "size": "sm",
+                "flex": 3
+              },
+              {
+                "type": "text",
+                "text": "1/6 · 剩 20 天",
+                "wrap": true,
+                "size": "sm",
+                "align": "end",
+                "color": "#333333",
+                "flex": 2
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "未達個人點數要求",
+            "wrap": true,
+            "size": "xs",
+            "color": "#666666"
+          },
+          {
+            "type": "text",
+            "text": "尚未完成季度 1000 表格",
+            "wrap": true,
+            "size": "xs",
+            "color": "#666666"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "🔄 原因變更",
+        "wrap": true,
+        "weight": "bold",
+        "color": "#1F3A8A",
+        "margin": "lg"
+      },
+      {
+        "type": "box",
+        "layout": "vertical",
+        "spacing": "xs",
+        "margin": "md",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "contents": [
+              {
+                "type": "text",
+                "text": "匿名丁",
+                "wrap": true,
+                "weight": "bold",
+                "size": "sm",
+                "flex": 3
+              },
+              {
+                "type": "text",
+                "text": "12/26",
+                "wrap": true,
+                "size": "sm",
+                "align": "end",
+                "color": "#333333",
+                "flex": 2
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "尚未完成季度 1000 表格",
+            "wrap": true,
+            "size": "xs",
+            "color": "#666666"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "✅ 預警解除",
+        "wrap": true,
+        "weight": "bold",
+        "color": "#188038",
+        "margin": "lg"
+      },
+      {
+        "type": "text",
+        "text": "匿名戊",
+        "wrap": true,
+        "color": "#188038",
+        "size": "sm"
+      }
+    ]
+  }
+}
