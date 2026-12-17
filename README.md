@@ -2,7 +2,7 @@
 
 Home Assistant 自訂整合：每天查詢美安後台「歸零預警」報表，在歸零日前用 LINE 提醒，避免夥伴被歸零。
 
-**狀態：開發中（第 1 階段完成）。** 尚未可安裝到 HA。完整規格見 [docs/DESIGN.md](docs/DESIGN.md)。
+**狀態：開發中（第 1 階段完成）。** 尚未可安裝到 HA。規格見 [docs/DESIGN.md](docs/DESIGN.md)，實作計畫見 [docs/PLAN.md](docs/PLAN.md)。
 
 ## 執行測試
 
