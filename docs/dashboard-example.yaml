@@ -3,22 +3,29 @@ type: vertical-stack
 cards:
   - type: markdown
     title: 美安歸零預警
-    content: >
-      {% set s = 'sensor.unf_alerts_warnings' %}
+    content: |
+      {%- set s = 'sensor.unf_alerts_warnings' -%}
+      {%- set at = state_attr(s, 'checked_at') -%}
+      {%- set ok = states('sensor.unf_alerts_last_success') -%}
       **預警 {{ states(s) }} 人**
-      （{{ state_attr(s, 'checked_at') }}{{ '，手動查詢' if state_attr(s, 'manual') else '' }}）
+      {%- if at %}　<small>更新 {{ (at | as_datetime | as_local).strftime('%m/%d %H:%M') }}{{ '（手動）' if state_attr(s, 'manual') else '' }}</small>{% endif %}
 
-      {% for p in state_attr(s, 'people') or [] %}
-      - **{{ p.name }}**　{{ p.due }}　
-        {%- if p.status == 'expired' %}已歸零
-        {%- elif p.status == 'last_day' %}🚨 今天最後一天
-        {%- else %}剩 {{ p.days_left }} 天{% endif %}　{{ p.reasons | join('、') }}
+
+      {% set people = state_attr(s, 'people') or [] -%}
+      {%- if people %}
+      | 姓名 | 歸零日 | 狀態 | 原因 |
+      |:--|:--|:--|:--|
+      {% for p in people -%}
+      | **{{ p.name }}** | {{ p.due[5:] | replace('-', '/') }} | {% if p.status == 'expired' %}已歸零{% elif p.status == 'last_day' %}🚨 今天{% elif p.days_left <= 7 %}⏰ 剩 {{ p.days_left }} 天{% else %}剩 {{ p.days_left }} 天{% endif %} | {{ p.reasons | join('、') }} |
       {% endfor %}
+      {%- else %}
+      目前沒有預警
+      {%- endif %}
 
-      登入：{{ '已登入' if is_state('binary_sensor.unf_alerts_login', 'on') else '⚠️ 未登入' }}，
-      已維持 {{ states('sensor.unf_alerts_login_age') }} 天　
-      上次成功：{{ states('sensor.unf_alerts_last_success') }}
-  - type: button
+      <small>{{ '🟢 已登入' if is_state('binary_sensor.unf_alerts_login', 'on') else '🔴 未登入，請重新登入' }}　已維持 {{ states('sensor.unf_alerts_login_age') }} 天
+      　上次成功查詢 {{ (ok | as_datetime | as_local).strftime('%m/%d %H:%M') if ok not in ['unknown', 'unavailable'] else '—' }}</small>
+  - type: tile
+    entity: button.unf_alerts_query_now
     name: 立即查詢
     icon: mdi:magnify
     tap_action:
