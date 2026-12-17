@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Replace __PYTHON__, __CODE_DIR__ and __HOME__, then copy to ~/Library/LaunchAgents/ -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.example.unf-alerts</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__PYTHON__</string><string>-B</string><string>-m</string><string>unf_alerts.run</string>
+  </array>
+  <key>WorkingDirectory</key><string>__CODE_DIR__</string>
+  <key>EnvironmentVariables</key><dict><key>UNF_HOME</key><string>__HOME__</string></dict>
+  <!-- Triggers every 30 min and at login/wake-up catch-up; the program itself acts once per day after 09:00 Taipei. -->
+  <key>StartInterval</key><integer>1800</integer>
+  <key>RunAtLoad</key><true/>
+  <key>StandardOutPath</key><string>__HOME__/launchd.out</string>
+  <key>StandardErrorPath</key><string>__HOME__/launchd.err</string>
+</dict>
+</plist>

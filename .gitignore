@@ -1,0 +1,15 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.env
+*.env
+*.log
+*.json
+*.sqlite*
+*.lock
+*profile*/
+data/
+state/
+*.plist
+*.command
