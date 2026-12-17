@@ -95,5 +95,19 @@ class PostTests(unittest.TestCase):
         self.assertNotIn("a", message.replace("無法連到 HA", ""))
 
 
+class ChromeTests(unittest.TestCase):
+    def test_command_is_a_normal_chrome(self):
+        cmd = h.chrome_command("/c/chrome", Path("/p/profile"), 9333)
+        self.assertEqual(cmd[0], "/c/chrome")
+        self.assertIn("--user-data-dir=/p/profile", cmd)
+        self.assertIn("--remote-debugging-port=9333", cmd)
+        self.assertIn("--remote-debugging-address=127.0.0.1", cmd)
+        self.assertEqual(cmd[-1], h.LOGIN_URL)
+        self.assertFalse([a for a in cmd if "automation" in a or "headless" in a])
+
+    def test_free_port(self):
+        self.assertGreater(h.free_port(), 1023)
+
+
 if __name__ == "__main__":
     unittest.main()

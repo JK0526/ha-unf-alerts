@@ -7,7 +7,9 @@ from __future__ import annotations
 import json
 import os
 import re
+import socket
 import stat
+import subprocess
 import sys
 import time
 import urllib.error
@@ -101,6 +103,39 @@ def wait_for_login(context, page) -> bool:
     return False
 
 
+CHROME_PATHS = ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+                str(Path.home() / "Applications/Google Chrome.app/Contents/MacOS/Google Chrome"))
+
+
+def find_chrome() -> str | None:
+    return next((p for p in CHROME_PATHS if os.access(p, os.X_OK)), None)
+
+
+def free_port() -> int:
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        return sock.getsockname()[1]
+
+
+def chrome_command(chrome: str, profile: Path, port: int) -> list[str]:
+    """A normal Chrome (no automation flags) with a private profile; the debug port is
+    only reachable from this Mac and is used to read the cookies after you log in."""
+    return [chrome, f"--user-data-dir={profile}", f"--remote-debugging-port={port}",
+            "--remote-debugging-address=127.0.0.1", "--no-first-run",
+            "--no-default-browser-check", LOGIN_URL]
+
+
+def wait_for_port(port: int, process, seconds: float = 30) -> bool:
+    deadline = time.monotonic() + seconds
+    while time.monotonic() < deadline and process.poll() is None:
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/json/version", timeout=2):
+                return True
+        except (urllib.error.URLError, OSError):
+            time.sleep(0.5)
+    return False
+
+
 def main() -> int:
     config_path = HOME / "config.json"
     try:
@@ -108,33 +143,39 @@ def main() -> int:
     except (ValueError, OSError):
         config = ask_webhook(config_path)
     try:
-        from playwright.sync_api import Error as PlaywrightError, sync_playwright
+        from playwright.sync_api import sync_playwright
     except ImportError:
         print("缺少 playwright 套件，請透過「美安重新登入.command」執行。")
         return 1
+    chrome = find_chrome()
+    if not chrome:
+        print("找不到 Google Chrome，請先安裝 Chrome 後再執行。")
+        return 1
+    port = free_port()
+    process = subprocess.Popen(chrome_command(chrome, HOME / "browser-profile", port))
+    if not wait_for_port(port, process):
+        print("無法連上 Chrome。若已有一個用同一設定檔開啟的 Chrome 視窗，請先關閉它再重試。")
+        return 1
     with sync_playwright() as p:
-        try:
-            context = p.chromium.launch_persistent_context(
-                str(HOME / "browser-profile"), channel="chrome", headless=False)
-        except PlaywrightError:
-            print("找不到 Google Chrome，請先安裝 Chrome 後再執行。")
-            return 1
+        browser = p.chromium.connect_over_cdp(f"http://127.0.0.1:{port}")
+        context = browser.contexts[0]
         page = context.pages[0] if context.pages else context.new_page()
-        page.goto(LOGIN_URL)
         print("請在開啟的視窗登入，並勾選「記住我」。最多等待 5 分鐘。")
         if not wait_for_login(context, page):
             print("等待逾時，未偵測到登入。視窗保留，請重新執行。")
+            browser.close()
             return 1
         cookies = site_cookies(context.cookies(SITE))
         ok, message = post_cookies(config["webhook_url"], cookies)
         print(("成功：" if ok else "失敗：") + message)
-        if ok:
-            time.sleep(3)
-            context.close()
-            return 0
-        print("瀏覽器視窗保留；解決問題後可重新執行。")
-        input("按 Enter 關閉…")
-        return 1
+        browser.close()
+    if ok:
+        time.sleep(3)
+        process.terminate()
+        return 0
+    print("瀏覽器視窗保留；解決問題後可重新執行。")
+    input("按 Enter 關閉…")
+    return 1
 
 
 if __name__ == "__main__":

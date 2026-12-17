@@ -205,6 +205,12 @@ mac-login/
 
 ---
 
+## 變更紀錄
+
+- 2026-12-17：第 3 階段的瀏覽器由 `launch_persistent_context`（帶自動化旗標，Google 登入與存密碼被擋）改為自行啟動一般 Chrome + `connect_over_cdp`（僅 127.0.0.1）。使用者同意。
+
+---
+
 ## 不要做的事
 
 - 不做自動登入、不存密碼、不處理或繞過 reCAPTCHA／裝置識別。
