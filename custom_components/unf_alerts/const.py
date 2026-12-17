@@ -10,6 +10,7 @@ CONF_WEBHOOK_ID = "webhook_id"
 
 OPT_NOTIFY = "notify_service"
 OPT_KEEPALIVE = "keep_alive"
+OPT_REMOTE_LOGIN = "allow_remote_login"
 OPT_LOGIN_TIME = "login_check_time"
 OPT_QUERY_TIME = "query_time"
 DEFAULT_LOGIN_TIME = "08:30:00"

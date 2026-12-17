@@ -15,7 +15,7 @@ from homeassistant.helpers.selector import (
 from . import line
 from .const import (
     CONF_ADMIN_USER, CONF_TOKEN, CONF_WEBHOOK_ID, DEFAULT_LOGIN_TIME, DEFAULT_QUERY_TIME, DOMAIN,
-    OPT_KEEPALIVE, OPT_LOGIN_TIME, OPT_NOTIFY, OPT_QUERY_TIME)
+    OPT_KEEPALIVE, OPT_LOGIN_TIME, OPT_NOTIFY, OPT_QUERY_TIME, OPT_REMOTE_LOGIN)
 
 USER_ID = re.compile(r"^U[0-9a-f]{32}$")
 
@@ -86,6 +86,7 @@ class UnfOptionsFlow(OptionsFlow):
             vol.Optional(OPT_NOTIFY, **({"description": {"suggested_value": notify}} if notify else {})):
                 SelectSelector(SelectSelectorConfig(options=services, custom_value=True)),
             vol.Required(OPT_KEEPALIVE, default=o.get(OPT_KEEPALIVE, True)): BooleanSelector(),
+            vol.Required(OPT_REMOTE_LOGIN, default=o.get(OPT_REMOTE_LOGIN, False)): BooleanSelector(),
             vol.Required(OPT_LOGIN_TIME, default=o.get(OPT_LOGIN_TIME, DEFAULT_LOGIN_TIME)): TimeSelector(),
             vol.Required(OPT_QUERY_TIME, default=o.get(OPT_QUERY_TIME, DEFAULT_QUERY_TIME)): TimeSelector(),
         }

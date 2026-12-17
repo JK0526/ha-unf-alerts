@@ -46,3 +46,15 @@ async def test_bad_payloads(hass, hass_client_no_auth, entry, site, freezer):
     for body in ({}, {"cookies": {}}, {"cookies": {"a b": "x"}}, {"cookies": {"CFID": "x y"}},
                  {"cookies": {"CFID": 1}}, []):
         assert (await post(hass, hass_client_no_auth, body)).status == 400
+
+
+async def test_local_only_by_default_and_remote_option(hass, entry, site, freezer):
+    site.serve()
+    await start(hass, entry, freezer)
+    assert hass.data["webhook"]["hook"]["local_only"] is True
+    r = await hass.config_entries.options.async_init(entry.entry_id)
+    await hass.config_entries.options.async_configure(r["flow_id"], {
+        "allow_remote_login": True, "keep_alive": True,
+        "login_check_time": "08:30:00", "query_time": "09:00:00"})
+    await hass.async_block_till_done()
+    assert hass.data["webhook"]["hook"]["local_only"] is False

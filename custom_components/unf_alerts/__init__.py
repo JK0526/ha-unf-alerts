@@ -13,7 +13,7 @@ from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.start import async_at_started
 
-from .const import CONF_WEBHOOK_ID, DOMAIN, PLATFORMS
+from .const import CONF_WEBHOOK_ID, DOMAIN, OPT_REMOTE_LOGIN, PLATFORMS
 from .scheduler import Scheduler
 from .storage import UnfStore
 
@@ -78,7 +78,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: UnfConfigEntry) -> bool:
         return web.json_response(body, status=status)
 
     webhook.async_register(hass, DOMAIN, "美安重新登入", entry.data[CONF_WEBHOOK_ID], handle_webhook,
-                           local_only=True, allowed_methods=["POST"])
+                           local_only=not entry.options.get(OPT_REMOTE_LOGIN, False),
+                           allowed_methods=["POST"])
     entry.async_on_unload(lambda: webhook.async_unregister(hass, entry.data[CONF_WEBHOOK_ID]))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_reload))

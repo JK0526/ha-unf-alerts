@@ -37,7 +37,8 @@
           "notify_service": "System alert notify service (empty = persistent notification)",
           "keep_alive": "Keep alive (every 15 min)",
           "login_check_time": "Login check time",
-          "query_time": "Query time"
+          "query_time": "Query time",
+          "allow_remote_login": "Allow login from outside the LAN (e.g. Tailscale)"
         }
       }
     }

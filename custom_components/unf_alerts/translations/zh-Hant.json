@@ -37,7 +37,8 @@
           "notify_service": "系統警示通知服務（留空則使用 HA 內建通知）",
           "keep_alive": "保持連線（每 15 分鐘）",
           "login_check_time": "登入檢查時間",
-          "query_time": "查詢時間"
+          "query_time": "查詢時間",
+          "allow_remote_login": "允許從區網以外登入（例如 Tailscale）"
         }
       }
     }
