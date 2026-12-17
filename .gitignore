@@ -2,14 +2,14 @@
 .venv/
 __pycache__/
 *.py[cod]
+
+# secrets and private data — never commit
 .env
 *.env
+cookies*.json
+line*.json
+state*.json
 *.log
-*.json
 *.sqlite*
-*.lock
-*profile*/
+browser-profile/
 data/
-state/
-*.plist
-*.command
