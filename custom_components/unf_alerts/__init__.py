@@ -19,8 +19,9 @@ from .storage import UnfStore
 
 _LOGGER = logging.getLogger(__name__)
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
-COOKIE_NAME = re.compile(r"^[A-Za-z0-9_.\-]{1,64}$")
-COOKIE_VALUE = re.compile(r"^[\x21\x23-\x2b\x2d-\x3a\x3c-\x5b\x5d-\x7e]{1,4096}$")
+# Same rules as the old Mac version: RFC token names, printable values without spaces.
+COOKIE_NAME = re.compile(r"[!#$%&'*+\-.^_`|~0-9A-Za-z]+")
+COOKIE_VALUE = re.compile(r"[\x21-\x7e]*")
 
 type UnfConfigEntry = ConfigEntry[Scheduler]
 
@@ -54,7 +55,7 @@ def parse_cookies(payload: object) -> dict[str, str] | None:
         return None
     for name, value in cookies.items():
         if not (isinstance(name, str) and isinstance(value, str)
-                and COOKIE_NAME.match(name) and COOKIE_VALUE.match(value)):
+                and COOKIE_NAME.fullmatch(name) and COOKIE_VALUE.fullmatch(value)):
             return None
     return dict(cookies)
 

@@ -2,7 +2,7 @@
 
 規格與決策理由見 [DESIGN.md](DESIGN.md)。本文件是**怎麼做**：每階段的檔案、行為、驗收條件。依序執行，每階段測試通過即 commit，再進下一階段。
 
-目前進度：第 0 步、第 2 階段已完成（第 3 階段的 HA 端 webhook 也已提前實作並有測試，Mac 端 `mac-login/` 尚未做）；第 1 階段（純 Python 核心）已完成，見 `custom_components/unf_alerts/core/`、`tests/`。
+目前進度：第 0 步、第 2 階段已完成（第 3 階段的 HA 端 webhook 也已提前實作並有測試，Mac 端 `mac-login/` 已完成程式與單元測試，待使用者實測一次）；第 1 階段（純 Python 核心）已完成，見 `custom_components/unf_alerts/core/`、`tests/`。
 
 ---
 

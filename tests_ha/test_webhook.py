@@ -43,6 +43,6 @@ async def test_site_unreachable(hass, hass_client_no_auth, entry, site, freezer)
 async def test_bad_payloads(hass, hass_client_no_auth, entry, site, freezer):
     site.serve()
     await start(hass, entry, freezer)
-    for body in ({}, {"cookies": {}}, {"cookies": {"a b": "x"}}, {"cookies": {"CFID": "x;y"}},
+    for body in ({}, {"cookies": {}}, {"cookies": {"a b": "x"}}, {"cookies": {"CFID": "x y"}},
                  {"cookies": {"CFID": 1}}, []):
         assert (await post(hass, hass_client_no_auth, body)).status == 400
