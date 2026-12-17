@@ -16,11 +16,13 @@ cards:
       | 姓名 | 歸零日 | 狀態 | 原因 |
       |:--|:--|:--|:--|
       {% for p in people -%}
-      | **{{ p.name }}** | {{ p.due[5:] | replace('-', '/') }} | {% if p.status == 'expired' %}已歸零{% elif p.status == 'last_day' %}🚨 今天{% elif p.days_left <= 7 %}⏰ 剩 {{ p.days_left }} 天{% else %}剩 {{ p.days_left }} 天{% endif %} | {{ p.reasons | join('、') }} |
+      | **{{ p.name }}** | {{ p.due[5:] | replace('-', '/') }} | {% if p.status == 'expired' %}已歸零{% elif p.status == 'last_day' %}🚨 今天{% elif p.days_left <= 7 %}⏰ 剩 {{ p.days_left }} 天{% else %}剩 {{ p.days_left }} 天{% endif %} | {{ p.reasons | join('、') | replace('未達個人點數要求', 'B') | replace('尚未完成季度 1000 表格', 'F') }} |
       {% endfor %}
       {%- else %}
       目前沒有預警
       {%- endif %}
+
+      <small>原因：B＝未達個人點數要求　F＝尚未完成季度 1000 表格</small>
 
       <small>{{ '🟢 已登入' if is_state('binary_sensor.unf_alerts_login', 'on') else '🔴 未登入，請重新登入' }}　已維持 {{ states('sensor.unf_alerts_login_age') }} 天
       　上次成功查詢 {{ (ok | as_datetime | as_local).strftime('%m/%d %H:%M') if ok not in ['unknown', 'unavailable'] else '—' }}</small>
