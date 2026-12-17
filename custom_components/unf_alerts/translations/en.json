@@ -1,0 +1,84 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "UnFranchise Alerts",
+        "description": "Enter the LINE Messaging API channel access token. The admin userId is optional.",
+        "data": {
+          "line_token": "Channel access token",
+          "admin_user_id": "Admin LINE userId (optional)"
+        }
+      },
+      "webhook": {
+        "title": "Login webhook",
+        "description": "Paste this URL into the Mac login tool:\n\n`{url}`"
+      },
+      "reauth_confirm": {
+        "title": "Login required",
+        "description": "The site login expired. Run the Mac login tool; this notice clears automatically.\n\nWebhook URL: `{url}`"
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach LINE",
+      "invalid_auth": "Invalid token",
+      "invalid_user_id": "userId must start with U and be 33 characters"
+    },
+    "abort": {
+      "single_instance_allowed": "Only one instance is allowed",
+      "reauth_waiting": "Waiting for the Mac login"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "description": "Webhook URL: `{url}`",
+        "data": {
+          "notify_service": "System alert notify service (empty = persistent notification)",
+          "keep_alive": "Keep alive (every 15 min)",
+          "login_check_time": "Login check time",
+          "query_time": "Query time"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "warnings": {
+        "name": "Warnings"
+      },
+      "last_success": {
+        "name": "Last successful query"
+      },
+      "login_age": {
+        "name": "Login age"
+      }
+    },
+    "binary_sensor": {
+      "login": {
+        "name": "Login"
+      }
+    },
+    "button": {
+      "query_now": {
+        "name": "Query now"
+      }
+    }
+  },
+  "services": {
+    "query_now": {
+      "name": "Query now",
+      "description": "Query and refresh the display; no broadcast, reminders unaffected.",
+      "fields": {
+        "send_to_me": {
+          "name": "Send to me",
+          "description": "Also push the result to the admin"
+        }
+      }
+    },
+    "send_to_me": {
+      "name": "Send to me",
+      "description": "Push the latest result to the admin via LINE."
+    }
+  }
+}

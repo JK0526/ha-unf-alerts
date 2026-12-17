@@ -1,0 +1,14 @@
+{
+  "domain": "unf_alerts",
+  "name": "美安季度歸零預警",
+  "codeowners": ["@JK0526"],
+  "config_flow": true,
+  "dependencies": ["webhook"],
+  "documentation": "https://github.com/JK0526/ha-unf-alerts",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/JK0526/ha-unf-alerts/issues",
+  "requirements": ["beautifulsoup4>=4.12"],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

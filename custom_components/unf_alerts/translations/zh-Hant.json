@@ -1,0 +1,84 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "美安季度歸零預警",
+        "description": "輸入 LINE Messaging API 的 Channel access token。管理者 userId 選填，用於「傳給我」。",
+        "data": {
+          "line_token": "Channel access token",
+          "admin_user_id": "管理者 LINE userId（U 開頭，選填）"
+        }
+      },
+      "webhook": {
+        "title": "登入用網址",
+        "description": "請把下列網址貼到 Mac 的「美安重新登入」工具：\n\n`{url}`"
+      },
+      "reauth_confirm": {
+        "title": "需要重新登入美安",
+        "description": "登入已失效。請在 Mac 雙擊「美安重新登入.command」，登入完成後此提醒會自動消失。\n\nWebhook 網址：`{url}`"
+      }
+    },
+    "error": {
+      "cannot_connect": "無法連到 LINE",
+      "invalid_auth": "Token 無效",
+      "invalid_user_id": "userId 格式應為 U 開頭共 33 字元"
+    },
+    "abort": {
+      "single_instance_allowed": "只能設定一個美安預警整合",
+      "reauth_waiting": "等待 Mac 重新登入"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "選項",
+        "description": "Webhook 網址：`{url}`",
+        "data": {
+          "notify_service": "系統警示通知服務（留空則使用 HA 內建通知）",
+          "keep_alive": "保持連線（每 15 分鐘）",
+          "login_check_time": "登入檢查時間",
+          "query_time": "查詢時間"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "warnings": {
+        "name": "預警人數"
+      },
+      "last_success": {
+        "name": "上次成功查詢"
+      },
+      "login_age": {
+        "name": "登入已維持天數"
+      }
+    },
+    "binary_sensor": {
+      "login": {
+        "name": "登入狀態"
+      }
+    },
+    "button": {
+      "query_now": {
+        "name": "立即查詢"
+      }
+    }
+  },
+  "services": {
+    "query_now": {
+      "name": "立即查詢",
+      "description": "查詢並更新顯示；不廣播、不影響提醒紀錄。",
+      "fields": {
+        "send_to_me": {
+          "name": "傳給我",
+          "description": "同時把結果推播給管理者"
+        }
+      }
+    },
+    "send_to_me": {
+      "name": "傳給我",
+      "description": "把最近一次結果用 LINE 推播給管理者。"
+    }
+  }
+}

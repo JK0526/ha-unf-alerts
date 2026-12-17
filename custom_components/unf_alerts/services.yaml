@@ -1,0 +1,8 @@
+query_now:
+  fields:
+    send_to_me:
+      required: false
+      default: false
+      selector:
+        boolean:
+send_to_me:
